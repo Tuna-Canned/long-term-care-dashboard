@@ -1,25 +1,42 @@
-# 資料儀表板與查詢系統範本
+# 臺灣各縣市長照資源與服務涵蓋率分析
 
-此範本使用模擬數據，並非政府官方統計；城鄉分類也是示意，不應作為研究結論。
+大學期末專題 · 正式版 v1.0 · 2026-12-01
 
-## 安裝與執行
+涵蓋臺灣 22 縣市，包含金門、連江及澎湖。以政府資料比較高齡人口、長照服務涵蓋率、A／B／C 布建及照服員登錄。七個頁面提供總覽、縣市分析、比較、趨勢、落差、資料查詢及研究方法。
 
-需要 Python 3.10 以上。在此資料夾開啟終端機，執行：
+## 本機啟動
 
-```bash
-python -m pip install -r requirements.txt
-python -m streamlit run app.py
+建議使用 Python 3.12。於 Git 專案根目錄執行以下指令。Windows PowerShell 可直接使用虛擬環境的 Python 執行檔。
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-瀏覽器通常會自動開啟 `http://localhost:8501`。
+Linux 或 macOS 可改用 `python3.12 -m venv .venv` 及 `.venv/bin/python` 執行。應用程式通常開在 `http://localhost:8501`。專案已附 SQLite 與縣市地圖。CSV 使用 UTF-8 BOM，可在 Windows Excel 開啟。
 
-## 功能
+## 資料與驗收
 
-- 總覽儀表板：KPI、地區排名、年度趨勢
-- 城鄉差異：箱型圖及分組統計
-- 跨區比較：多地區歷年折線圖
-- 資料查詢：SQLite 條件篩選、CSV 匯出
+- [研究發現、簡報圖及統計表](docs/analysis_results.md)
+- [資料來源與授權](docs/data_sources.md)、[研究方法](docs/methodology.md)、[資料字典](docs/data_dictionary.md)
+- [驗證紀錄](docs/validation_report.md)、[完整開發報告](docs/development_report.md)
+- [Streamlit Community Cloud 部署](docs/deployment.md)
 
-## 換成真實資料
+據點查詢為 2020 年封存名冊。最新現行資訊可由查詢頁進入衛福部長照地理資訊地圖。2026 年 8 月資料為部分年度，預設比較年採 2025 完整年度。
 
-修改 `load_data()`，讀取自己的 CSV，並確保欄位符合範本。若要比較真正的都市／鄉村，請採用明確且有來源的官方分類。
+## 重建資料與測試
+
+以已安裝 Python 3.12 的虛擬環境在專案根目錄執行。
+
+```bash
+python -m pip install -r requirements-data.txt
+python -m scripts.download_data
+python -m scripts.build_database
+python -m scripts.generate_analysis
+python -m unittest discover -s tests -v
+```
+
+圖表產製需要微軟正黑體、PingFang TC 或 Noto Sans CJK TC。若字型已下載，可用 `python -m scripts.generate_analysis --font /path/to/NotoSansCJKtc-Regular.otf` 指定。下載原檔保存在 `data/raw/`，並記錄 SHA-256。正式版的下載紀錄與內容雜湊另存於 `data/processed/validation.json`。遇到官方覆寫歷史檔或表格版型變更時，比對驗證紀錄後再更新資料解析程式。
+
+期中版位於原 `main` 分支。正式版由 `final-v1` 分支驗收。
