@@ -68,7 +68,7 @@ SQLite 包含 `counties`、`population`、`ltc_coverage`、`ltc_resources`、`lt
 | `tests/` | 自動測試與 Playwright 瀏覽驗收 |
 | `docs/` | 資料來源、資料字典、研究方法、分析成果、驗證、部署、本報告與簡報 PNG／CSV |
 
-開發分支為 `final-v1`，基底為 `e4f569f`。主要實作提交為 `1f5a513`。
+開發分支為 `final-v1`，基底為 `e4f569f`。主要實作提交為 `1f5a513`，交付報告首次提交為 `9a890db`。`final-v1` 已推送，PR #1 為開啟中的驗收草稿，GitHub 上的基底仍為 `e4f569f`。 [GitHub PR #1](https://github.com/Tuna-Canned/long-term-care-dashboard/pull/1)
 
 ## 啟動、部署與最終驗收
 

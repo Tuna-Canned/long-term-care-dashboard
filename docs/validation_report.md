@@ -33,7 +33,7 @@
 
 | 環境 | 結果 |
 |---|---|
-| Linux / Python 3.12 | 實際啟動 Streamlit 且健康檢查回傳 `ok`。部署資料庫正常載入。 |
+| Linux / Python 3.12 | 從 Git 提交匯出新工作目錄，以空白虛擬環境只安裝 `requirements.txt`，實際啟動 Streamlit。該工作目錄無原始資料，健康檢查回傳 `ok`，8 組自動測試與 Chromium 驗收皆重新通過。 |
 | Windows 64 位 / Python 3.12 | pip 依 Windows x64 wheel 及 Python 3.12 條件成功解析全部 App 相依套件。實機啟動與 Excel 實機開檔未驗證，CSV 實際位元組已驗證。 |
 | Streamlit Community Cloud | 已提供指定分支、入口、Python 版本與資料檔案。新公開 App 建置未驗證。 |
 | 服務依賴 | App 使用隨附 SQLite 與界線，無私人環境變數、API token、遠端資料庫帳號或啟動時原始檔下載。 |
