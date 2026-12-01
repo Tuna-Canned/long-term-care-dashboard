@@ -7,7 +7,7 @@ from streamlit.testing.v1 import AppTest
 
 from src import charts, database as db
 from src.geography import AREAS, COUNTIES, NATIONAL
-from src.indicators import csv_bytes, period_frame
+from src.indicators import LABELS, csv_bytes, period_frame
 
 
 class DataTests(unittest.TestCase):
@@ -127,7 +127,12 @@ class StreamlitTests(unittest.TestCase):
             self.assertFalse(app.exception)
         app.selectbox(key='county_year').set_value(2018).run()
         self.assertFalse(app.exception)
-        self.assertTrue(any(item.value == '無資料' for item in app.metric))
+        self.assertEqual([item.label for item in app.metric],
+                         [LABELS[key] for key in ('total', 'elderly', 'elderly_pct', 'coverage')])
+        self.assertNotIn(LABELS['abc'], app.dataframe[0].value.columns)
+        app.selectbox[0].set_value('09007').run()
+        app.selectbox(key='county_year').set_value(2025).run()
+        self.assertEqual(next(item.value for item in app.metric if item.label == LABELS['a']), '0')
 
         app.sidebar.radio[0].set_value('縣市比較').run()
         app.multiselect(key='comparison_counties').set_value(['63000', '09007', '09020']).run()

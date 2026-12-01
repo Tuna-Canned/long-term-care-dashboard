@@ -65,11 +65,11 @@ def chart(fig, key):
                     config={'displaylogo': False, 'toImageButtonOptions': {'scale': 2}})
 
 
-def table(frame):
+def table(frame, *, placeholder='無資料'):
     formats = {LABELS[k]: st.column_config.NumberColumn(format='%.2f')
                for k in frame.columns if k in DECIMALS}
     st.dataframe(localized(frame), hide_index=True, width='stretch', column_config=formats,
-                 placeholder='無資料')
+                 placeholder=placeholder)
 
 
 def export(frame, name):
@@ -143,7 +143,7 @@ def directory(county, suffix):
     result = db.query('ltc_facilities', counties=[county], search=name, facility_type=kind, sort='facility_name')
     st.write(f'{len(result):,} 筆機構')
     fields = ['facility_code', 'facility_name', 'services', 'address', 'longitude', 'latitude', 'stat_date', 'source_id']
-    table(result[fields])
+    table(result[fields], placeholder='')
     export(result[fields], '縣市封存據點')
 
 
@@ -162,6 +162,7 @@ def county():
         peer = current[current.county_code.ne(NATIONAL)]
         metrics_list = ('total', 'elderly', 'elderly_pct', 'coverage', 'demand', 'served',
                         'abc', 'a', 'b', 'c', 'resource_density', 'registrations', 'staff_density')
+        metrics_list = [metric for metric in metrics_list if pd.notna(item[metric])]
         context = {}
         for metric in metrics_list:
             ranks = peer[metric].rank(ascending=False, method='min')
@@ -174,7 +175,8 @@ def county():
         st.subheader('與全國比較')
         fields = ['county_name', 'elderly_pct', 'elderly_vs_national', 'coverage', 'coverage_vs_national',
                   'coverage_yoy', 'definition', 'abc', 'resource_density', 'resource_date']
-        table(current[current.county_code.isin([NATIONAL, code])][fields])
+        comparison_rows = current.loc[current.county_code.isin([NATIONAL, code]), fields]
+        table(comparison_rows.dropna(axis='columns', how='all'), placeholder='')
     trends, facilities = st.tabs(['縣市歷年變化', '封存據點清單'])
     with trends:
         key = st.selectbox('趨勢指標', ['elderly_pct', 'elderly', 'coverage', 'abc', 'registrations'],
