@@ -6,7 +6,7 @@
 
 工作環境為 Codex Cloud Linux，Python 3.12.14。指定 GitHub 專案原本沒有本機 checkout，因此由 `Tuna-Canned/long-term-care-dashboard` 複製。GitHub 驗證為 `Tuna-Canned`，遠端原始 `main` 位於 `e4f569f`，首次檢查工作區乾淨，遠端當時沒有 `final-v1`。期中版的 `app.py`、`requirements.txt`、`README.md` 使用 Streamlit、Pandas、Plotly 與記憶體 SQLite，包含示意地區分類及 2020–2025 模擬值。原始專案以 `app.py` 為入口，公開站網址未記載在這三個檔案內。
 
-正式版沿用 Python、Pandas、SQLite、Streamlit 與 Plotly。在 `final-v1` 重建資料層與視圖，改用有來源紀錄的正式政府統計；保留原入口及 Streamlit Community Cloud 部署方式。來源讀取、分析指標與圖表共用程式各自集中維護。期中 `main` 保留原提交，公開站部署設定未經變更。
+正式版沿用 Python、Pandas、SQLite、Streamlit 與 Plotly。在 `final-v1` 重建資料層與視圖，改用有來源紀錄的正式政府統計；保留原入口及 Streamlit Community Cloud 部署方式。來源讀取、分析指標與圖表共用程式各自集中維護。期中原始提交保留於 `midterm`，期末正式版由 `main` 提供。
 
 ## 取得資料及完整度
 
@@ -68,10 +68,10 @@ SQLite 包含 `counties`、`population`、`ltc_coverage`、`ltc_resources`、`lt
 | `tests/` | 自動測試與 Playwright 瀏覽驗收 |
 | `docs/` | 資料來源、資料字典、研究方法、分析成果、驗證、部署、本報告與簡報 PNG／CSV |
 
-開發分支為 `final-v1`，基底為 `e4f569f`。主要實作提交為 `1f5a513`，交付報告首次提交為 `9a890db`。`final-v1` 已推送，PR #1 已標記為可供審查，GitHub 上的基底仍為 `e4f569f`。 [GitHub PR #1](https://github.com/Tuna-Canned/long-term-care-dashboard/pull/1)
+開發分支為 `final-v1`，基底為 `e4f569f`。主要實作提交為 `1f5a513`，交付報告首次提交為 `9a890db`。期末版由 PR #1 整合至 `main`，期中提交 `e4f569f` 已先備份到 `midterm`。 [GitHub PR #1](https://github.com/Tuna-Canned/long-term-care-dashboard/pull/1)
 
 ## 啟動、部署與最終驗收
 
-在專案根目錄以 Python 3.12 執行 `python -m pip install -r requirements.txt` 與 `python -m streamlit run app.py`。Windows 虛擬環境指令見 README。Community Cloud 使用 repository `Tuna-Canned/long-term-care-dashboard`、branch `final-v1`、入口 `app.py`、Python 3.12 新建驗收站。隨附資料可直接讀取。 [本機指令](../README.md) [部署文件](deployment.md)
+在專案根目錄以 Python 3.12 執行 `python -m pip install -r requirements.txt` 與 `python -m streamlit run app.py`。Windows 虛擬環境指令見 README。Community Cloud 使用 repository `Tuna-Canned/long-term-care-dashboard`、branch `main`、入口 `app.py`、Python 3.12 新建驗收站。隨附資料可直接讀取。 [本機指令](../README.md) [部署文件](deployment.md)
 
 建議驗收時投影 2025 全臺總覽，點選金門、連江及澎湖，核對 2019、2022 涵蓋率分界和 2026 年 8 月資料標記。用 Excel 開啟縣市比較與據點 CSV，並對照研究圖表中的 2025 全國 94.52%；於 Windows 與新建的 Community Cloud 驗收站各執行一次這套流程。 [研究圖表與表格](analysis_results.md)

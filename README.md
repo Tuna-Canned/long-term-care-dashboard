@@ -29,7 +29,7 @@
 
 ### 本機啟動
 
-切換至 `final-v1` 分支，並在專案根目錄使用 Python 3.12。Windows PowerShell 指令如下。
+切換至 `main` 分支，並在專案根目錄使用 Python 3.12。Windows PowerShell 指令如下。
 
 ```powershell
 py -3.12 -m venv .venv
@@ -53,4 +53,4 @@ python -m unittest discover -s tests -v
 
 圖表產製需要微軟正黑體、PingFang TC 或 Noto Sans CJK TC。可用 `python -m scripts.generate_analysis --font /path/to/NotoSansCJKtc-Regular.otf` 指定字型。下載紀錄與原始檔 SHA-256 可用於查核官方來源更新後的檔案差異。[資料驗證清單](data/processed/validation.json)
 
-期末正式版位於 `final-v1`，期中版本位於 `main`。[GitHub PR #1](https://github.com/Tuna-Canned/long-term-care-dashboard/pull/1)
+期末正式版位於 `main`。期中版本保留於 `midterm`。[期中版本](https://github.com/Tuna-Canned/long-term-care-dashboard/tree/midterm) · [期末合併紀錄](https://github.com/Tuna-Canned/long-term-care-dashboard/pull/1)
